@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Você recebeu uma cartinha!</title>
+<link rel="icon" href="gifs/coracao.gif">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="desktop">
+  <div id="noite"></div>
+  <nav id="icones" aria-label="Área de trabalho">
+    <button data-abre="docs" data-ico="docs"><span>Meus documentos</span></button>
+    <button data-abre="computador" data-ico="pc"><span>Meu computador</span></button>
+    <button data-abre="rede" data-ico="rede"><span>Meus locais de rede</span></button>
+    <button data-abre="player" data-ico="musica"><span>Windows Media Player</span></button>
+    <button data-abre="contatos" data-ico="msn"><span>Mensageiro</span></button>
+    <button data-abre="paint" data-ico="paint"><span>Paint</span></button>
+    <button data-abre="campo" data-ico="mina"><span>Campo Minado</span></button>
+    <button data-abre="contagem" data-ico="relogio"><span>Contagem 2027</span></button>
+    <button data-acao="fogos" data-ico="foguete"><span>Soltar fogos</span></button>
+    <button data-abre="lixeira" data-ico="lixeira" class="lixo"><span>Lixeira</span></button>
+  </nav>
+  <button id="app-carta" data-abre="carta"><img src="gifs/cartinha.gif" alt="" width="225" height="165"><span>Você tem 1 cartinha!</span><small>clique para abrir</small></button>
+
+  <section class="janela window" id="carta" data-titulo="Cartinha" data-i="email" hidden>
+    <div class="menus"><button data-menu="arquivo">Arquivo</button><button data-menu="exibir">Exibir</button><button data-menu="ajuda">Ajuda</button></div>
+    <div class="corpo window-body">
+      <dl id="cabecalho"><dt>De:</dt><dd class="de"></dd><dt>Para:</dt><dd class="para"></dd><dt>Assunto:</dt><dd>Feliz Ano Novo<span class="virg"></span>!!!</dd></dl>
+      <div id="palco">
+        <button id="envelope" aria-label="Abrir a cartinha">
+          <i class="fundo"></i><i class="folha">Para: <b class="para"></b></i><i class="bolso"></i><i class="aba"></i><img class="selo" src="gifs/coracao.gif" alt="">
+        </button>
+        <p id="dica">Clique na cartinha!</p>
+      </div>
+      <div id="leitura" hidden>
+        <div id="rolagem">
+          <article id="folha">
+            <img class="banner" src="gifs/feliz-ano-novo.gif" alt="Feliz Ano Novo!">
+            <img class="linha" src="gifs/divisoria.gif" alt="">
+            <h2>Para: <span class="para"></span></h2>
+            <div id="texto"></div>
+            <p class="ass">Com carinho,<br><b class="de"></b></p>
+            <img class="linha" src="gifs/divisoria.gif" alt="">
+            <div class="fim"><img src="gifs/brinde.gif" alt=""><img src="gifs/2027.gif" alt="2027"><img src="gifs/beijos.gif" alt="bjos!"><img src="gifs/epoca/cheers.gif" alt="Cheers!"></div>
+          </article>
+        </div>
+        <div id="album"><p>Clique num GIF para colar na carta. Arraste para mover, dois cliques para tirar.</p><div id="lista"></div></div>
+        <div class="botoes"><button id="mais-fogos">Mais fogos!</button><button id="guardar">Guardar no envelope</button><button id="limpar">Voltar GIFs originais</button></div>
+      </div>
+    </div>
+  <div class="status"><span>1 mensagem, 0 não lidas</span><span>Trabalhando online</span></div>
+  </section>
+
+  <section class="janela window" id="contagem" data-titulo="Contagem regressiva" data-i="relogio" hidden>
+    <div class="corpo window-body"><p id="falta">Faltam para 2027:</p><div id="lcd" role="timer"><div><b>00</b>dias</div><div><b>00</b>horas</div><div><b>00</b>min</div><div><b>00</b>seg</div></div></div>
+  </section>
+
+  <section class="janela window" id="player" data-titulo="Windows Media Player" data-i="musica" hidden>
+    <div class="menus"><button data-menu="w-arquivo">Arquivo</button><button data-menu="w-exibir">Exibir</button><button data-menu="w-tocar">Executar</button><button data-menu="ajuda">Ajuda</button></div>
+    <div class="corpo window-body wmp">
+      <svg class="capa-fundo" data-arrasta aria-hidden="true"></svg>
+      <div class="topo-w" data-arrasta><i class="faixa-w"></i><div class="aba-p"><svg viewBox="0 0 46 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C26 33 22 1 46 1v33z" fill="#dfe7fb"/><path d="M0 33.500C26 32 22 1 46 1" fill="none" stroke="#fff" stroke-width="2"/></svg><button id="p-aba"><span>Em execução</span><i>⌄</i></button></div></div>
+      <span class="mini-p"><button data-mini="min" aria-label="Minimizar" title="Minimizar">–</button><button data-mini="fecha" aria-label="Fechar" title="Fechar">✕</button></span>
+      <nav class="lado-p"><button data-p="tocando" class="on">Em execução</button><button data-p="guia">Guia de mídia</button><button data-p="cd">Copiar do CD</button><button data-p="biblioteca">Biblioteca de mídia</button><button data-p="radio">Sintonizador de rádio</button><button data-p="gravar">Copiar para CD ou dispositivo</button><button data-p="premium">Serviços Premium</button><button data-p="capas">Seletor de capa</button><i class="bandeira-p" data-ico="bandeira" data-arrasta></i></nav>
+      <div class="centro-p"><div class="faixa-p"><span id="p-autor"></span><b id="p-nome"></b></div>
+        <div class="tela"><canvas id="barras" width="480" height="372"></canvas></div>
+        <div class="viz-p"><button data-v="-1" class="r" aria-label="Visualização anterior" title="Visualização anterior">◄</button><button data-v="1" class="r" aria-label="Próxima visualização" title="Próxima visualização">►</button><button id="viz-nome" title="Escolher visualização"></button><button id="viz-cheia" class="q" aria-label="Tela inteira" title="Tela inteira">⛶</button></div>
+        <div id="p-pagina" hidden></div></div>
+      <div class="lista-p"><button id="p-info">Localizar informações do álbum</button><div class="album-p"><svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="nt" x1="0" x2="1"><stop offset="0" stop-color="#454d78"/><stop offset=".4" stop-color="#aeb8dc"/><stop offset="1" stop-color="#2d3358"/></linearGradient><radialGradient id="nb" cx=".35" cy=".3"><stop offset="0" stop-color="#e8ecfa"/><stop offset=".35" stop-color="#8d98c2"/><stop offset="1" stop-color="#30375d"/></radialGradient></defs><path fill="#262c4b" d="M0 0h108v108H0z"/><path d="M61 5h5v62h-5z" fill="url(#nt)"/><path d="M65 5c2 14 18 14 18 30-4-9-10-12-18-13z" fill="#59648f"/><ellipse cx="45" cy="69" rx="21" ry="16" fill="url(#nb)" transform="rotate(-22 45 69)"/><ellipse cx="45" cy="98" rx="19" ry="8" fill="#3a4269" opacity=".7"/></svg><span id="p-album"></span></div><ol></ol><div class="total-p"><span id="p-total"></span></div></div>
+      <div class="linha-p"><i></i><span id="p-linha"></span><span id="p-tempo"></span></div>
+      <div class="transporte"><div class="busca-t"><button data-s="-5" aria-label="Voltar 5 segundos" title="Voltar 5 segundos">◄◄</button><input id="p-pos-m" type="range" min="0" max="1000" value="0" aria-label="Posição da música"><button data-s="5" aria-label="Avançar 5 segundos" title="Avançar 5 segundos">►►</button></div>
+        <div class="controles" data-arrasta><button id="tocar" aria-label="Tocar" title="Tocar"></button><button id="parar" aria-label="Parar" title="Parar"></button><button id="ante" aria-label="Anterior" title="Anterior"></button><button id="prox" aria-label="Próxima" title="Próxima"></button><button id="p-mudo" aria-label="Sem som" title="Sem som"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-4v12L5 10H2z" fill="#1c2c5e"/><path d="M11 5l3-2M11 8h4M11 11l3 2" stroke="#1c2c5e" stroke-width="1.500"/></svg></button><span class="vol-p"><input id="volume" type="range" min="0" max="100" value="60" aria-label="Volume" title="Volume"></span>
+          <span class="direita-p"><button id="p-eq" aria-label="Equalizador" title="Equalizador">⇅</button><button id="p-capa" title="Mudar para o modo de capa" aria-label="Mudar entre modo de capa e modo completo">◱</button></span></div></div>
+      <div class="cab" hidden>
+        <div class="asa esq"><img src="capas/cabeca-esq.png" alt="" draggable="false" data-arrasta><button data-asa="esq" class="z" style="left:108px;top:12px" aria-label="Fechar equalizador"></button><div class="eq-caixa"></div></div>
+        <div class="asa dir"><img src="capas/cabeca-dir.png" alt="" draggable="false" data-arrasta><button data-asa="dir" class="z" style="left:265px;top:12px" aria-label="Fechar lista"></button><button class="cab-album"></button><ol class="cab-lista"></ol></div>
+        <img class="rosto" src="capas/cabeca.png" alt="" draggable="false" data-arrasta><div class="visor"></div>
+        <button class="z" data-mini="min" style="left:135px;top:10px" title="Minimizar" aria-label="Minimizar"></button><button class="z" data-mini="fecha" style="left:158px;top:10px" title="Fechar" aria-label="Fechar"></button>
+        <button class="z g" data-c="ante" style="left:63px;top:49px" title="Anterior" aria-label="Anterior"></button><button class="z g cab-toca" data-c="tocar" style="left:99px;top:49px" title="Tocar ou pausar" aria-label="Tocar ou pausar"></button><button class="z g" data-c="parar" style="left:135px;top:49px" title="Parar" aria-label="Parar"></button><button class="z g" data-c="prox" style="left:171px;top:49px" title="Próxima" aria-label="Próxima"></button><button class="z g" data-v="1" style="left:229px;top:49px" title="Próxima visualização" aria-label="Próxima visualização"></button>
+        <input class="cab-pos" type="range" min="0" max="1000" value="0" aria-label="Posição da música">
+        <button class="z" data-asa="esq" style="left:18px;top:307px;width:26px;height:26px" title="Equalizador" aria-label="Equalizador"></button><button class="z" data-asa="dir" style="left:282px;top:305px;width:24px;height:28px" title="Lista de reprodução" aria-label="Lista de reprodução"></button><button class="z g" data-c="p-capa" style="left:145px;top:335px" title="Voltar ao modo completo" aria-label="Voltar ao modo completo"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="janela window" id="contatos" data-titulo="Mensageiro" data-i="msn" hidden>
+    <div class="menus"><button data-menu="m-arquivo">Arquivo</button><button data-menu="m-contatos">Contatos</button><button data-menu="m-acoes">Ações</button><button data-menu="ajuda">Ajuda</button></div>
+    <div class="corpo window-body">
+      <div class="topo-m"><p data-ico="borboleta">Mensageiro</p><div class="eu-m"><img class="eu" src="perfil/pato.jpg" alt=""><div>
+        <span class="linha-m"><input id="apelido" type="text" maxlength="60" spellcheck="false" aria-label="Seu apelido" title="Clique para mudar o seu apelido"><button id="estado" title="Mudar o status"></button></span>
+        <input id="recado-p" type="text" maxlength="90" spellcheck="false" aria-label="Mensagem pessoal" placeholder="&lt;Digite uma mensagem pessoal&gt;">
+        <button id="ouvindo" title="Mostrar o que estou ouvindo"></button></div></div></div>
+      <div class="busca-m"><i data-ico="lupa2"></i><input id="busca" type="text" placeholder="Localizar um contato..." aria-label="Localizar um contato"></div>
+      <div id="lista-m"></div>
+      <div id="entrando-m" hidden><img src="icones/borboleta.png" alt=""><p>Entrando...</p></div>
+    </div>
+    <div class="status"><span>Contatos de mentirinha, com respostas automáticas</span></div>
+  </section>
+
+  <section class="janela window" id="msn" data-titulo="Conversa" data-i="msn" hidden>
+    <div class="acoes"><button data-m="convidar" data-ico="msn">Convidar</button><button data-m="arquivos" data-ico="enviar">Enviar arquivos</button><button data-m="webcam" data-ico="webcam">Webcam</button><button data-m="jogos" data-ico="cartas">Jogos</button><button data-abre="carta" data-ico="email">Cartinha</button><b class="logo-m">mensageiro<img src="icones/borboleta.png" alt=""></b></div>
+    <div class="corpo window-body">
+      <div class="conversa"><p class="para-quem">Para: <span id="para-quem"></span></p><div id="papo" aria-live="polite"></div></div>
+      <div class="foto"><img id="foto-c" src="gifs/gatinho.gif" alt=""></div>
+      <form id="escreve"><div class="barra-m"><button type="button" data-m="fonte"><b class="A">A</b>Fonte</button><button type="button" data-m="emoticons" aria-label="Emoticons" title="Emoticons"><img id="ico-emo" alt="">▾</button><button type="button" data-m="winks">Winks ▾</button><button type="button" data-m="fundos">Fundos ▾</button><button type="button" data-m="atencao" aria-label="Chamar atenção" title="Chamar atenção" data-ico="atencao"></button></div>
+        <textarea id="recado" maxlength="300" aria-label="Mensagem"></textarea><button id="enviar">Enviar</button><p id="digitando"></p></form>
+      <div class="foto"><img class="eu" src="perfil/pato.jpg" alt=""><video id="cam" muted playsinline hidden></video></div>
+      <div id="emoticons" hidden><div></div><p><button type="button" id="novo-emo">Criar emoticon com um GIF meu...</button><input id="gif-emo" type="file" accept="image/gif,image/png,image/jpeg,image/webp" hidden></p><form id="form-emo" hidden><img alt=""><input type="text" maxlength="12" placeholder="atalho, ex.: (oi)" aria-label="Atalho do emoticon"><button>Salvar</button></form></div>
+    </div>
+  </section>
+
+  <section class="janela window" id="paint" data-titulo="sem título - Paint" data-i="paint" hidden>
+    <div class="menus"><button data-menu="p-arquivo">Arquivo</button><button data-menu="p-editar">Editar</button><button data-menu="exibir">Exibir</button><button data-menu="p-imagem">Imagem</button><button data-menu="p-cores">Cores</button><button data-menu="ajuda">Ajuda</button></div>
+    <div class="corpo window-body"><div class="lateral"><div id="ferr"></div><div id="opcoes"></div></div><div class="folhona"><div id="folha-p"><canvas id="quadro" width="520" height="330"></canvas><div id="selecao" hidden></div></div></div></div>
+    <div id="cores"><div id="atual"><i id="cor2"></i><i id="cor"></i></div><div class="amostras"></div><button id="p-cola">Colar na cartinha</button></div>
+    <div class="status"><span id="p-dica">Para obter ajuda, clique no menu Ajuda.</span><span id="p-pos" class="curto"></span><span class="curto"></span></div>
+  </section>
+
+  <section class="janela window" id="campo" data-titulo="Campo Minado" data-i="mina" data-fixa hidden>
+    <div class="menus"><button data-menu="jogo">Jogo</button><button data-menu="ajuda">Ajuda</button></div>
+    <div class="corpo window-body"><div class="placar"><div id="minas" class="led"></div><button id="cara" aria-label="Novo jogo"></button><div id="tempo" class="led"></div></div><div id="grade"></div></div>
+  </section>
+
+  <section class="janela window" id="video" data-titulo="Propriedades de Vídeo" data-i="tela" hidden>
+    <div class="corpo window-body"><div class="previa"><div></div></div>
+    <p><label for="tema">Esquema de cores:</label><select id="tema"><option value="">Padrão (azul)</option><option value="oliva">Verde-oliva</option><option value="prata">Prateado</option><option value="zune">Zune (preto e laranja)</option></select></p>
+    <p><label for="fundo">Plano de fundo:</label><select id="fundo"><option value="">Alegria (clássico do XP)</option><option value="c2021">Colina 2021 (Microsoft)</option><option value="colina">Colina desenhada</option><option value="noitada">Noite de Réveillon</option><option value="liso">Azul liso</option></select></p></div>
+    <div class="botoes fimd"><button class="ok">OK</button></div>
+  </section>
+
+  <section class="janela window" id="msg" data-titulo="Aviso" data-i="info" hidden>
+    <div class="corpo window-body"><div class="linha-msg"><i></i><p></p></div><button class="ok">OK</button></div>
+  </section>
+</main>
+
+<div id="menu" hidden>
+  <header><img class="eu" src="perfil/pato.jpg" alt=""><b class="para"></b></header>
+  <div class="colunas">
+    <div class="esq">
+      <button data-abre="carta" data-ico="email" class="fixo"><span><b>Cartinha</b><small class="remete"></small></span></button>
+      <button data-abre="player" data-ico="musica" class="fixo"><span><b>Windows Media Player</b><small>Player de música</small></span></button>
+      <hr>
+      <button data-abre="contagem" data-ico="relogio"><span>Contagem 2027</span></button>
+      <button data-acao="fogos" data-ico="foguete"><span>Soltar fogos</span></button>
+      <button data-abre="contatos" data-ico="msn"><span>Mensageiro</span></button>
+      <button data-abre="paint" data-ico="paint"><span>Paint</span></button>
+      <button data-abre="campo" data-ico="mina"><span>Campo Minado</span></button>
+      <hr class="fim">
+      <button data-todos class="todos"><b>Todos os programas</b><i></i></button>
+    </div>
+    <div class="dir">
+      <button data-abre="docs" data-ico="docs"><b>Meus documentos</b></button>
+      <button data-abre="imagens" data-ico="imagens"><b>Minhas imagens</b></button>
+      <button data-abre="computador" data-ico="pc"><b>Meu computador</b></button>
+      <button data-abre="rede" data-ico="rede"><b>Meus locais de rede</b></button>
+      <hr>
+      <button data-abre="painel" data-ico="painel"><span>Painel de controle</span></button>
+      <button data-abre="lixeira" data-ico="lixeira"><span>Lixeira</span></button>
+      <hr>
+      <button data-acao="ajuda" data-ico="ajuda"><span>Ajuda e suporte</span></button>
+    </div>
+  </div>
+  <footer><button data-acao="logoff" data-ico="logoff">Fazer logoff</button><button data-acao="sair" data-ico="desligar">Desligar o computador</button></footer>
+</div>
+<div id="contexto" class="flut" hidden></div>
+<button id="aviso" hidden><b data-ico="info">Você recebeu 1 nova mensagem</b><span><span class="de"></span> te mandou uma cartinha. Clique aqui para abrir.</span></button>
+<div id="toasts" aria-live="polite"></div>
+<footer id="barra">
+  <button id="iniciar" data-ico="bandeira" aria-expanded="false">Iniciar</button>
+  <div id="tarefas"></div>
+  <div id="bandeja"><button id="efeitos" data-ico="efeitos"></button><button id="som" data-ico="som"></button><time id="relogio"></time></div>
+</footer>
+
+<div id="sair" hidden><div class="caixa"><header>Desligar o computador<i data-ico="bandeira"></i></header><div class="opcoes"><button data-acao="espera" data-ico="espera">Em espera</button><button data-acao="desligar" data-ico="desligar">Desativar</button><button data-acao="reiniciar" data-ico="reiniciar">Reiniciar</button></div><footer><button data-acao="cancelar">Cancelar</button></footer></div></div>
+<canvas id="fogos" aria-hidden="true"></canvas>
+<button id="fimdeano" hidden>Agora é seguro desligar<br>o seu ano de 2026.<small>(clique para ligar 2027)</small></button>
+<div id="boot" hidden><div class="marca"><i data-ico="bandeira"></i><p>Windows<sup>xp</sup><small>Edição Réveillon</small></p></div><div class="carrega"><i></i></div><footer>Clique para pular</footer></div>
+<div id="login" hidden>
+  <div class="faixa"></div>
+  <div class="meio">
+    <div class="lado"><div class="marca"><i data-ico="bandeira"></i><p>Windows<sup>xp</sup></p></div><p>Para começar, digite o seu nome</p></div>
+    <form id="conta" autocomplete="off">
+      <button type="button" id="avatar" title="Trocar a imagem" aria-label="Trocar a imagem"><img class="eu" src="perfil/pato.jpg" alt=""></button>
+      <div><b id="quem">Convidado</b><label for="nome">Digite o seu nome</label><span class="campo-nome"><input id="nome" type="text" maxlength="30" spellcheck="false"><button id="entrar" aria-label="Entrar" title="Entrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="#fff" stroke-width="3.500"/></svg></button></span><small id="carregando">Carregando suas configurações...</small></div>
+      <div id="escolha" hidden><p>Escolha a sua imagem:</p><div></div></div>
+      <div id="dica-nome" hidden><b data-ico="info">Digite o seu nome</b><span>Ele vai aparecer na sua cartinha.<br>Se preferir, clique na seta de novo para entrar sem nome.</span></div>
+    </form>
+    <p class="bemvindo">bem-vindo</p>
+  </div>
+  <div class="faixa pe"><button type="button" data-acao="desligar" data-ico="desligar">Desligar o computador</button><p>Clique na foto para trocar a sua imagem.<br>Depois de entrar, abra a cartinha que está na área de trabalho.</p></div>
+</div>
+<div id="protetor" hidden></div>
+<script src="libs/cursor-effects.js"></script>
+<script src="carta.js"></script>
+<script src="icones.js"></script>
+<script src="app.js"></script>
+<script src="programas.js"></script>
+</body>
+</html>

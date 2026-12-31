@@ -1,0 +1,31 @@
+XP.css 0.2.6 - https://github.com/botoxparty/XP.css (MIT)
+Copyright 2020 Adam Hammad, Jordan Scales
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+cursor-effects 1.1.0 - https://github.com/tholman/cursor-effects (MIT, conforme package.json)
+
+after-dark-css - https://github.com/bryanbraun/after-dark-css (HTML/CSS MIT)
+O protetor de tela em estilo.css adapta a ideia e a animacao 'fly'. Nenhuma imagem do projeto foi usada.
+
+colina2021.jpg - releitura em 3D de "Bliss" feita pela Microsoft (arquivo de 2021), direitos da Microsoft. Nao e a foto original de Charles O Rear. Fonte: windowslatest.com, 26/10/2024. Uso pessoal; nao usar em site publico ou comercial.
+
+fundo.jpg - foto "Bliss", de Charles O Rear, direitos da Microsoft. Fonte: archive.org/details/windows-xp-bliss-wallpaper. Uso pessoal; nao usar em site publico ou comercial.
+
+perfil/*.jpg - imagens de conta do Windows XP recortadas do print enviado pelo dono do projeto. Direitos da Microsoft; uso pessoal.
+
+icones/*.png - ícones originais do Windows XP, tirados do ICON.zip enviado pelo dono do projeto. Direitos da Microsoft; uso pessoal.
+
+icones/ pc, rede, docs, lixeira e lixeiravazia vieram do windows-xp-desktop.zip (rw-designer.com/icon-set/windows-xp-desktop). O pacote se diz de domínio público, mas os desenhos são da Microsoft: tratar como uso pessoal.
+
+icones/msn.png - msn.ico enviado pelo dono do projeto (rw-designer.com).
+Baixados de rw-designer.com/icon-detail/<número>, com a licença declarada lá:
+  bandeira 18835 (Free Art) | mina 23248, paint 30940, erro 17086, cartas 23779 (domínio público)
+  musica 648 (Custom: pede contato com o autor antes de outros usos)
+Os desenhos e a marca Windows são da Microsoft: uso pessoal, não publicar comercialmente.
+
+capas/*.png - capa Headspace do Windows Media Player, recortada do print enviado pelo dono do projeto. Direitos da Microsoft; uso pessoal.

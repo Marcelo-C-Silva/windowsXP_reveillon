@@ -1,5 +1,5 @@
 "use strict";
-// ---------- Mensageiro (contatos de mentirinha, respostas automáticas) ----------
+// ---------- Messenger (contatos de mentirinha, respostas automáticas) ----------
 const guardado = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 const cria = (tag, classe = "", texto = "") => { const e = document.createElement(tag); e.className = classe; e.textContent = texto; return e; };
@@ -76,7 +76,7 @@ function conversa(c) {
 // Avisos "acabou de entrar", empilhados como no original
 function toast(c, texto) {
   const t = cria("div", "toast"), x = cria("button", "x", "✕"), b = cria("button", "abre-t"), g = new Image(), s = cria("span"); x.setAttribute("aria-label", "Fechar aviso"); g.src = c.foto; g.alt = "";
-  const n = cria("b"); n.append(rico(c.nick)); s.append(n, " ", rico(texto)); b.append(g, s); t.append(cria("p", "", "Mensageiro"), x, b); t.firstChild.insertAdjacentHTML("afterbegin", svg("borboleta"));
+  const n = cria("b"); n.append(rico(c.nick)); s.append(n, " ", rico(texto)); b.append(g, s); t.append(cria("p", "", "Messenger"), x, b); t.firstChild.insertAdjacentHTML("afterbegin", svg("borboleta"));
   x.onclick = () => t.remove(); b.onclick = () => { t.remove(); conversa(c); };
   $("#toasts").append(t); while ($("#toasts").childElementCount > 4) $("#toasts").firstChild.remove(); setTimeout(() => t.remove(), 6000);
 }

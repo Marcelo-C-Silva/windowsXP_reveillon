@@ -149,13 +149,13 @@ exp("computador", "Meu computador", "pc", ["Tarefas do sistema", [["Alterar uma 
   ["Unidades de disco rígido", [["Disco local (C:)","hd",'data-acao="disco"']]],
   ["Dispositivos com armazenamento removível", [["Disquete de 3½ (A:)","disquete",'data-acao="disquete"']]]]);
 exp("docs", "Meus documentos", "docs", ["Tarefas de arquivo e pasta", [["Abrir a cartinha","email",'data-abre="carta"'],["Tocar a música","musica",'data-abre="player"']]], [
-  ["", [["Minhas imagens","imagens",'data-abre="imagens"'],["cartinha.eml","email",'data-abre="carta"'],["contagem_2027.exe","relogio",'data-abre="contagem"'],["valsa_da_despedida.mid","musica",'data-abre="player"'],["conversas do mensageiro","msn",'data-abre="contatos"'],["obra_de_arte.bmp","paint",'data-abre="paint"'],["metas_2027.txt","arquivo",'data-acao="metas"']]]]);
+  ["", [["Minhas imagens","imagens",'data-abre="imagens"'],["cartinha.eml","email",'data-abre="carta"'],["contagem_2027.exe","relogio",'data-abre="contagem"'],["valsa_da_despedida.mid","musica",'data-abre="player"'],["conversas do messenger","msn",'data-abre="contatos"'],["obra_de_arte.bmp","paint",'data-abre="paint"'],["metas_2027.txt","arquivo",'data-acao="metas"']]]]);
 exp("imagens", "Minhas imagens", "imagens", ["Tarefas de imagem", [["Colar GIFs na cartinha","email",'data-abre="carta"']]], [
   ["", GIFS.map(g => [nomeGif(g), g, `data-gif="${g}"`, "foto"])]]);
 exp("painel", "Painel de controle", "painel", ["Painel de controle", [["Voltar GIFs originais","imagens",'data-acao="gifs"']]], [
   ["Escolha uma opção", [["Ligar ou desligar os efeitos","brilho",'data-acao="efeitos"'],["Ligar ou desligar o som","audio",'data-acao="som"'],["Vídeo: temas e plano de fundo","tela",'data-abre="video"'],["Protetor de tela","monitor",'data-acao="descanso"']]]]);
-exp("rede", "Meus locais de rede", "rede", ["Tarefas de rede", [["Abrir o Mensageiro","msn",'data-abre="contatos"']]], [
-  ["Internet", [["Conexão discada (56 kbps)","rede",'data-acao="discada"'],["Mensageiro","msn",'data-abre="contatos"']]]]);
+exp("rede", "Meus locais de rede", "rede", ["Tarefas de rede", [["Abrir o Messenger","msn",'data-abre="contatos"']]], [
+  ["Internet", [["Conexão discada (56 kbps)","rede",'data-acao="discada"'],["Messenger","msn",'data-abre="contatos"']]]]);
 exp("lixeira", "Lixeira", "lixeira", ["Tarefas da Lixeira", [["Esvaziar a Lixeira","lixeira",'data-acao="esvaziar"']]], [
   ["", ["boletos_de_2026.xls","preguica.exe","corrente_repasse_para_10_amigos.eml","dieta_segunda_feira_v14_final.doc"].map(n => [n, "arquivo", 'data-acao="lixo"'])]]);
 
@@ -261,7 +261,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (e.target.closest("[data-todos]")) {
-    const r = $("#menu").getBoundingClientRect(), P = [["Campo Minado","campo"],["Cartinha","carta"],["Contagem 2027","contagem"],["Windows Media Player","player"],["Mensageiro","contatos"],["Paint","paint"],["Painel de controle","painel"],["Propriedades de Vídeo","video"]];
+    const r = $("#menu").getBoundingClientRect(), P = [["Campo Minado","campo"],["Cartinha","carta"],["Contagem 2027","contagem"],["Windows Media Player","player"],["Messenger","contatos"],["Paint","paint"],["Painel de controle","painel"],["Propriedades de Vídeo","video"]];
     return flutua(r.right - 4, r.bottom - 260, [...P.map(([n, i]) => [n, () => abre(i)]), null, ["Protetor de tela", descansa], ["Soltar fogos", ACOES.fogos]]);
   }
   const v = e.target.closest("[data-volta]"); if (v) { fecha(v.closest(".janela").id); abre("computador"); }
@@ -303,7 +303,7 @@ function mostraLogin() {
   $("#login").hidden = false; $("#login").classList.remove("entrando", "indo"); $("#dica-nome").hidden = $("#escolha").hidden = true;
   if (matchMedia("(hover:hover)").matches) $("#nome").focus();
 }
-// Nome e foto de quem entra: vão para o menu, o mensageiro e a cartinha
+// Nome e foto de quem entra: vão para o menu, o messenger e a cartinha
 const PERFIS = ["pato", "gato", "cachorro", "peixe", "carro", "guitarra", "neve", "karate"];
 const PADRAO = CARTA.para || "você";
 let nomeUsuario = "", fotoUsuario = "pato", avisado = false;
